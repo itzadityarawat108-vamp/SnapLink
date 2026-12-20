@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head", { pageTitle: "Log in" }) %>
+</head>
+<body>
+    <%- include("partials/nav") %>
+
+    <main>
+        <div class="container auth-wrap">
+            <div class="card auth-card">
+                <div class="auth-head">
+                    <div class="brand-mark">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                    </div>
+                    <h1>Welcome back</h1>
+                    <p>Log in to manage your shortened links and analytics.</p>
+                </div>
+
+                <% if (locals.error) { %>
+                    <div class="alert alert-error" role="alert">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <span><%= error %></span>
+                    </div>
+                <% } %>
+
+                <form action="/user/login" method="POST" class="auth-form">
+                    <div class="field">
+                        <label class="field-label" for="email">Email address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            class="input"
+                            placeholder="you@example.com"
+                            value="<%= (locals.values && values.email) || '' %>"
+                            required
+                            autocomplete="email"
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="password">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                class="input"
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="password-toggle" data-toggle-password aria-label="Show password">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:4px;">
+                        Log in
+                    </button>
+                </form>
+
+                <p class="auth-footer">
+                    Don&rsquo;t have an account? <a href="/signup">Create one for free</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
