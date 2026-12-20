@@ -13,6 +13,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/short-url";
 
+// Trust proxy headers (Render, Railway, Koyeb, etc.) so req.protocol reflects https
+app.set("trust proxy", 1);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
@@ -20,6 +23,11 @@ app.use(express.static(path.resolve("./public")));
 
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
+
+// Health check for hosting platforms
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
 
 // Public redirect route MUST come before the auth-protected /url router
 // so anyone clicking a shortened link is redirected without needing to log in.
